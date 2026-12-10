@@ -14,17 +14,17 @@ struct DailyProgress: Identifiable, Equatable {
 struct TransformationGraphView: View {
     var data: [DailyProgress]
     var selectedDate: Date
-  
+
     var xAxisValues: [Date] {
         guard !data.isEmpty else { return [] }
         let totalDays = data.count
-      
+
         var targetDays = [1, 30, 60, 90, 120]
-      
+
         if !targetDays.contains(totalDays) {
             targetDays.append(totalDays)
         }
-    
+
         return targetDays.compactMap { dayTarget in
             let index = dayTarget - 1
             if index >= 0 && index < data.count {
@@ -33,7 +33,7 @@ struct TransformationGraphView: View {
             return nil
         }
     }
-    
+
     var body: some View {
         VStack(alignment: .leading) {
             Chart {
@@ -45,7 +45,7 @@ struct TransformationGraphView: View {
                     .foregroundStyle(Color.green.gradient)
                     .lineStyle(StrokeStyle(lineWidth: 3, lineCap: .round, lineJoin: .round))
                     .interpolationMethod(.catmullRom)
-                    
+
                     AreaMark(
                         x: .value("Day", item.date),
                         y: .value("Tasks", item.tasksCompleted)
@@ -64,10 +64,10 @@ struct TransformationGraphView: View {
                 AxisMarks(values: xAxisValues) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [4]))
                         .foregroundStyle(Color.white.opacity(0.1))
-                    
+
                     AxisTick(stroke: StrokeStyle(lineWidth: 1))
                         .foregroundStyle(Color.gray)
-                    
+
                     if let date = value.as(Date.self) {
                         AxisValueLabel {
                             // Formatted to show Month and Day (e.g., "Jan 1") for clarity over 4 months
@@ -87,8 +87,8 @@ struct TransformationGraphView: View {
                 AxisMarks(position: .leading, values: .automatic(desiredCount: 4)) { value in
                     AxisGridLine(stroke: StrokeStyle(lineWidth: 1, dash: [4]))
                         .foregroundStyle(Color.white.opacity(0.1))
-                    
-                    AxisValueLabel() {
+
+                    AxisValueLabel {
                         if let intValue = value.as(Int.self) {
                             Text("\(intValue)")
                                 .font(.caption2.monospacedDigit())

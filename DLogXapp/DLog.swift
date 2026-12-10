@@ -1,22 +1,27 @@
 import SwiftUI
 import SwiftData
+import TipKit
 
 @available(iOS 17.0, *)
 @main
 struct DLog: App {
-   
+    @AppStorage("isDarkModeEnabled") private var isDarkModeEnabled: Bool = true
     @StateObject private var disciplineManager = DisciplineManager()
-    
+
+    init() {
+        try? Tips.configure([
+            .displayFrequency(.immediate),
+            .datastoreLocation(.applicationDefault)
+        ])
+    }
+
     var body: some Scene {
         WindowGroup {
-            if #available(iOS 17.0, *) {
-                SplashScreenView()
-                    .preferredColorScheme(.dark)
-                    .environmentObject(disciplineManager)
-            } else {
-                Text("Requires iOS 17.0+")
-            }
+            SplashScreenView()
+                .preferredColorScheme(isDarkModeEnabled ? .dark : .light)
+                .environmentObject(disciplineManager)
+                .dismissKeyboardOnTap()
         }
-        .modelContainer(for: [DailyLog.self])
+        .modelContainer(for: [Challenge.self, DailyLog.self])
     }
 }

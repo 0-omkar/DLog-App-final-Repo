@@ -2,19 +2,17 @@ import SwiftUI
 
 struct CurrentMissionView: View {
     @EnvironmentObject var disciplineManager: DisciplineManager
-    
-  
-    
+
     var body: some View {
         HStack {
             Image(systemName: "target")
                 .foregroundColor(.orange)
-            
+
             Text(disciplineManager.currentMissionText)
                 .font(.headline)
                 .fontWeight(.bold)
                 .foregroundColor(.white)
-            
+
             Spacer()
         }
         .padding()
@@ -28,24 +26,22 @@ struct CurrentMissionView: View {
             handleTap()
         }
     }
-    
+
     private func handleTap() {
         guard let task = disciplineManager.activeTask else { return }
-        
+
         if task.type == .instant {
-        
+
             let generator = UINotificationFeedbackGenerator()
             generator.notificationOccurred(.success)
-            
-          
+
             disciplineManager.completeTask(task)
-            
+
         } else if task.type == .session {
-          
+
             let generator = UISelectionFeedbackGenerator()
             generator.selectionChanged()
-            
+
         }
     }
 }
-

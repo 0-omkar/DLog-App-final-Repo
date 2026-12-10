@@ -1,0 +1,3 @@
+# Xcode / macOS build & system artifacts
+.derivedData/
+.DS_Store

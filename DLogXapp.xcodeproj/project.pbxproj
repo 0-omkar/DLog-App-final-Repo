@@ -44,6 +44,13 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		9B19DE782FC0C96900E659A7 /* Exceptions for "DLogXapp" folder in "DLogXapp" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 9BB862AA2F8F99480099DCFC /* DLogXapp */;
+		};
 		9BB8632A2F8FA0620099DCFC /* Exceptions for "DLogXapps" folder in "DLogXappsExtension" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
@@ -56,6 +63,9 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		9BB862AD2F8F99480099DCFC /* DLogXapp */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				9B19DE782FC0C96900E659A7 /* Exceptions for "DLogXapp" folder in "DLogXapp" target */,
+			);
 			path = DLogXapp;
 			sourceTree = "<group>";
 		};
@@ -378,6 +388,11 @@
 				DEVELOPMENT_TEAM = GYQHC6MCD6;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DLogXapp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "D-Log";
+				INFOPLIST_KEY_NSCameraUsageDescription = "D-Log uses the camera when you choose to capture a daily progress photo.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "D-Log saves progress photos to your Photos library when you choose.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "D-Log accesses your photo library to add progress photos to your D-Log album.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -385,6 +400,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -412,6 +428,11 @@
 				DEVELOPMENT_TEAM = GYQHC6MCD6;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = DLogXapp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "D-Log";
+				INFOPLIST_KEY_NSCameraUsageDescription = "D-Log uses the camera when you choose to capture a daily progress photo.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "D-Log saves progress photos to your Photos library when you choose.";
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "D-Log accesses your photo library to add progress photos to your D-Log album.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSSupportsLiveActivitiesFrequentUpdates = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -419,6 +440,7 @@
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

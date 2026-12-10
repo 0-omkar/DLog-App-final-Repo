@@ -27,39 +27,31 @@ struct DLogTimerLiveActivity: Widget {
                     ExpandedBottom(context: context)
                 }
             } compactLeading: {
-                // ── Compact Left ────────────────────────────────────────────
+                // ── Compact Left (Apple Standard Timer Style: Orange Timer Icon) ─────────
                 CompactLeading()
             } compactTrailing: {
-                // ── Compact Right ───────────────────────────────────────────
+                // ── Compact Right (Apple Standard Timer Style: Orange Countdown) ──────────
                 CompactTrailing(context: context)
             } minimal: {
-                // ── Minimal (two activities competing) ─────────────────────
-                Image(systemName: "flame.fill")
-                    .foregroundStyle(
-                        LinearGradient(colors: [.orange, .yellow],
-                                       startPoint: .top, endPoint: .bottom)
-                    )
-                    .font(.caption2.weight(.black))
+                // ── Minimal ─────────────────────────────────────────────────────────────
+                Image(systemName: "timer")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(.orange)
             }
         }
     }
 }
 
 // =============================================================================
-// MARK: - Compact Views
+// MARK: - Compact Views (Apple Standard Timer Layout with App Theme Color)
 // =============================================================================
 
 private struct CompactLeading: View {
     var body: some View {
-        HStack(spacing: 4) {
-            Image(systemName: "flame.fill")
-                .foregroundStyle(
-                    LinearGradient(colors: [.orange, Color(red: 1, green: 0.6, blue: 0)],
-                                   startPoint: .top, endPoint: .bottom)
-                )
-                .font(.caption.weight(.black))
-        }
-        .padding(.leading, 4)
+        Image(systemName: "timer")
+            .font(.system(size: 13, weight: .semibold))
+            .foregroundStyle(.orange)
+            .padding(.leading, 4)
     }
 }
 
@@ -69,22 +61,25 @@ private struct CompactTrailing: View {
     var body: some View {
         Group {
             if context.state.isCompleted {
-                Text(context.state.completionLabel)
-                    .font(.caption2.weight(.bold))
+                Image(systemName: "checkmark")
+                    .font(.system(size: 11, weight: .bold))
                     .foregroundStyle(.orange)
-                    .lineLimit(1)
             } else if let end = context.attributes.taskEndDate {
-                // Countdown — iOS animates this automatically
+                // Countdown — constrained width prevents Dynamic Island from stretching wide
                 Text(timerInterval: Date.now...end, countsDown: true)
-                    .font(.system(.caption, design: .monospaced, weight: .bold))
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .foregroundStyle(.orange)
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .frame(maxWidth: 48, alignment: .trailing)
             } else {
-                // Elapsed — open-ended session
+                // Timer
                 Text(context.attributes.taskStartDate, style: .timer)
-                    .font(.system(.caption, design: .monospaced, weight: .bold))
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
                     .foregroundStyle(.orange)
                     .monospacedDigit()
+                    .lineLimit(1)
+                    .frame(maxWidth: 48, alignment: .trailing)
             }
         }
         .padding(.trailing, 4)
@@ -92,26 +87,31 @@ private struct CompactTrailing: View {
 }
 
 // =============================================================================
-// MARK: - Expanded Views
+// MARK: - Expanded Views (Shows Task Name in Extended View when pulled down)
 // =============================================================================
 
 private struct ExpandedLeading: View {
     let context: ActivityViewContext<DLogTimerAttributes>
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 2) {
-            Image(systemName: "flame.fill")
-                .font(.title2.weight(.black))
-                .foregroundStyle(
-                    LinearGradient(colors: [.orange, .yellow],
-                                   startPoint: .top, endPoint: .bottom)
-                )
-            Text(context.attributes.taskCategory == "Core Discipline" ? "CORE" : "ADD-ON")
-                .font(.system(size: 9, weight: .heavy, design: .rounded))
-                .foregroundStyle(.orange.opacity(0.7))
-                .tracking(1.5)
+        HStack(spacing: 8) {
+            Image(systemName: "timer")
+                .font(.system(size: 20, weight: .semibold))
+                .foregroundStyle(.orange)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(context.attributes.taskName)
+                    .font(.system(size: 15, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+
+                Text("FOCUS SESSION")
+                    .font(.system(size: 9, weight: .black))
+                    .foregroundStyle(.orange.opacity(0.8))
+                    .tracking(1)
+            }
         }
-        .padding(.leading, 6)
+        .padding(.leading, 8)
     }
 }
 
@@ -122,14 +122,14 @@ private struct ExpandedTrailing: View {
         VStack(alignment: .trailing, spacing: 2) {
             if context.state.isCompleted {
                 Image(systemName: "checkmark.circle.fill")
-                    .font(.title2.weight(.black))
-                    .foregroundStyle(.green)
-                Text("Done")
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(.orange)
+                Text("DONE")
                     .font(.system(size: 9, weight: .heavy))
-                    .foregroundStyle(.green.opacity(0.8))
+                    .foregroundStyle(.orange.opacity(0.8))
             } else if let end = context.attributes.taskEndDate {
                 Text(timerInterval: Date.now...end, countsDown: true)
-                    .font(.system(size: 20, weight: .black, design: .monospaced))
+                    .font(.system(size: 22, weight: .bold, design: .monospaced))
                     .foregroundStyle(.orange)
                     .monospacedDigit()
                 Text("REMAINING")
@@ -138,16 +138,16 @@ private struct ExpandedTrailing: View {
                     .tracking(1)
             } else {
                 Text(context.attributes.taskStartDate, style: .timer)
-                    .font(.system(size: 20, weight: .black, design: .monospaced))
+                    .font(.system(size: 22, weight: .bold, design: .monospaced))
                     .foregroundStyle(.orange)
                     .monospacedDigit()
-                Text("ELAPSED")
+                Text("TIMER")
                     .font(.system(size: 8, weight: .heavy))
                     .foregroundStyle(.white.opacity(0.4))
                     .tracking(1)
             }
         }
-        .padding(.trailing, 6)
+        .padding(.trailing, 8)
     }
 }
 
@@ -175,7 +175,7 @@ private struct ExpandedBottom: View {
 
                 // Progress pill — shows % of duration (only when duration is set)
                 if let end = context.attributes.taskEndDate {
-                    let total  = context.attributes.taskEndDate!.timeIntervalSince(context.attributes.taskStartDate)
+                    let total  = end.timeIntervalSince(context.attributes.taskStartDate)
                     let now    = min(Date().timeIntervalSince(context.attributes.taskStartDate), total)
                     let pct    = total > 0 ? Int((now / total) * 100) : 0
 
@@ -187,7 +187,6 @@ private struct ExpandedBottom: View {
                         .background(
                             Capsule().fill(.orange.opacity(0.15))
                         )
-                    let _ = end // silence warning
                 }
             }
         }
@@ -206,42 +205,41 @@ private struct DLogLockScreenBanner: View {
     var body: some View {
         HStack(spacing: 16) {
 
-            // Left — flame icon in a circle
+            // Left — Phoenix logo in a circle badge
             ZStack {
                 Circle()
                     .fill(
                         RadialGradient(
-                            colors: [.orange.opacity(0.3), .clear],
+                            colors: [.orange.opacity(0.25), .clear],
                             center: .center, startRadius: 0, endRadius: 26
                         )
                     )
-                    .frame(width: 52, height: 52)
+                    .frame(width: 48, height: 48)
+                    .overlay(Circle().stroke(Color.orange.opacity(0.3), lineWidth: 1))
 
-                Image(systemName: "flame.fill")
-                    .font(.title2.weight(.black))
+                Image("phoenix_logo")
+                    .renderingMode(.template)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 28, height: 28)
                     .foregroundStyle(
                         LinearGradient(colors: [.orange, .yellow],
                                        startPoint: .top, endPoint: .bottom)
                     )
+                    .shadow(color: .orange.opacity(0.6), radius: 6)
             }
 
-            // Middle — task name + subtitle
+            // Middle — task name ONLY (subheader Core Discipline removed)
             VStack(alignment: .leading, spacing: 3) {
                 Text(context.attributes.taskName.uppercased())
                     .font(.system(.subheadline, design: .rounded, weight: .black))
                     .foregroundStyle(.white)
                     .lineLimit(1)
-
-                Text(context.attributes.taskCategory)
-                    .font(.system(size: 11, weight: .semibold))
-                    .foregroundStyle(.white.opacity(0.5))
-                    .textCase(.uppercase)
-                    .tracking(0.8)
             }
 
             Spacer()
 
-            // Right — timer
+            // Right — timer ("timer" or "remaining" instead of "elapsed")
             VStack(alignment: .trailing, spacing: 2) {
                 if context.state.isCompleted {
                     Text(context.state.completionLabel)
@@ -253,7 +251,7 @@ private struct DLogLockScreenBanner: View {
                         .font(.system(.title3, design: .monospaced, weight: .black))
                         .foregroundStyle(.orange)
                         .monospacedDigit()
-                    Text("left")
+                    Text("remaining")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.4))
                 } else {
@@ -261,7 +259,7 @@ private struct DLogLockScreenBanner: View {
                         .font(.system(.title3, design: .monospaced, weight: .black))
                         .foregroundStyle(.orange)
                         .monospacedDigit()
-                    Text("elapsed")
+                    Text("timer")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(.white.opacity(0.4))
                 }

@@ -21,17 +21,18 @@ final class LiveActivityManager: ObservableObject {
     func startActivity(for task: ChecklistTask) {
         let info = ActivityAuthorizationInfo()
 
-        // ── Debug diagnostics ──────────────────────────────────────────────
+        #if DEBUG
         print("╔══ [LiveActivity] startActivity called ══════════════════════╗")
         print("║  Task:                \(task.activity)")
         print("║  areActivitiesEnabled: \(info.areActivitiesEnabled)")
         print("║  frequentPushesEnabled:\(info.frequentPushesEnabled)")
         print("╚═════════════════════════════════════════════════════════════╝")
+        #endif
 
         guard info.areActivitiesEnabled else {
-            print("⛔ [LiveActivity] areActivitiesEnabled = false.")
-            print("   → Check that NSSupportsLiveActivities = YES is in Info.plist")
-            print("   → Rebuild the app after adding the key")
+            #if DEBUG
+            print("⛔ [LiveActivity] areActivitiesEnabled = false. Check NSSupportsLiveActivities in Info.plist")
+            #endif
             return
         }
 
@@ -41,9 +42,9 @@ final class LiveActivityManager: ObservableObject {
         let startDate = task.startTime ?? Date()
         let endDate: Date? = task.duration.map { startDate.addingTimeInterval($0) }
 
-        print("🟠 [LiveActivity] Requesting activity...")
-        print("   startDate: \(startDate)")
-        print("   endDate:   \(String(describing: endDate))")
+        #if DEBUG
+        print("🟠 [LiveActivity] Requesting activity for \(task.activity)...")
+        #endif
 
         let attributes = DLogTimerAttributes(
             taskName: task.activity,
@@ -64,17 +65,17 @@ final class LiveActivityManager: ObservableObject {
                 pushType: nil
             )
             currentActivity = activity
+            #if DEBUG
             print("✅ [LiveActivity] Started successfully — ID: \(activity.id)")
+            #endif
         } catch let error as ActivityAuthorizationError {
+            #if DEBUG
             print("⛔ [LiveActivity] AuthorizationError: \(error)")
-            if error == .unsupported {
-                print("   → This device/OS doesn't support Live Activities")
-            } else {
-                print("   → Unexpected authorization error: \(error)")
-            }
+            #endif
         } catch {
+            #if DEBUG
             print("⛔ [LiveActivity] Request failed: \(error.localizedDescription)")
-            print("   Full error: \(error)")
+            #endif
         }
     }
 
@@ -82,8 +83,6 @@ final class LiveActivityManager: ObservableObject {
 
     func endActivity(completed: Bool) {
         guard let activity = currentActivity else { return }
-
-        print("🏁 [LiveActivity] Ending activity (completed: \(completed))")
 
         let finalState = DLogTimerAttributes.ContentState(
             isCompleted: true,
@@ -97,7 +96,9 @@ final class LiveActivityManager: ObservableObject {
 
         Task {
             await activity.end(finalContent, dismissalPolicy: dismissPolicy)
+            #if DEBUG
             print("✅ [LiveActivity] Ended successfully")
+            #endif
         }
 
         currentActivity = nil

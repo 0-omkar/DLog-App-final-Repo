@@ -6,7 +6,7 @@ import Foundation
 // Add this file to BOTH the DLogXapp target AND the DLogWidget target.
 // =============================================================================
 
-struct DLogTimerAttributes: ActivityAttributes {
+nonisolated struct DLogTimerAttributes: ActivityAttributes {
 
     // MARK: Dynamic State (can be updated while activity is live)
     public struct ContentState: Codable, Hashable {

@@ -4,19 +4,19 @@ import SwiftUI
 struct TimeLapsePlayerView: View {
     let imageNames: [String]
     @Environment(\.dismiss) var dismiss
-    
+
     @State private var currentIndex = 0
     @State private var isPlaying = true
-   
+
     @State private var lastUpdate = Date.now
     let frameDuration: TimeInterval = 0.15 // Adjust speed here
-    
+
     var body: some View {
         NavigationStack {
-            GeometryReader { geometry in
+            GeometryReader { _ in
                 ZStack {
                     Color.black.ignoresSafeArea()
-                    
+
                     if !imageNames.isEmpty {
                         TimelineView(.animation) { timeline in
                             let currentPath = imageNames[currentIndex]
@@ -38,11 +38,11 @@ struct TimeLapsePlayerView: View {
                             DragGesture()
                                 .onChanged { value in
                                     isPlaying = false
-                                   
+
                                     let scrubSensitivity: CGFloat = 10.0
                                     let offset = value.translation.width
                                     let framesToMove = Int(offset / scrubSensitivity)
-                                    
+
                                     let newIndex = max(0, min(imageNames.count - 1, currentIndex + framesToMove))
                                     if newIndex != currentIndex {
                                         currentIndex = newIndex
@@ -50,7 +50,7 @@ struct TimeLapsePlayerView: View {
                                 }
                         )
                     }
-                    
+
                     if !isPlaying {
                         Image(systemName: "pause.circle.fill")
                             .font(.system(size: 70))
@@ -79,7 +79,7 @@ struct TimeLapsePlayerView: View {
                             .foregroundStyle(.white.opacity(0.8))
                     }
                 }
-                
+
                 ToolbarItem(placement: .principal) {
                     Text("Day \(currentIndex + 1) / \(imageNames.count)")
                         .font(.headline)
@@ -92,7 +92,7 @@ struct TimeLapsePlayerView: View {
             .preferredColorScheme(.dark)
         }
     }
-    
+
     private func advanceFrame() {
         if currentIndex < imageNames.count - 1 {
             currentIndex += 1

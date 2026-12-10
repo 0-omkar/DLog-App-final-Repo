@@ -1,11 +1,11 @@
 import Foundation
 
-struct DailyResourceModel {
-   
-    struct DailyQuote {
+struct DailyResourceModel { // swiftlint:disable:this type_body_length
+
+    struct DailyQuote { // swiftlint:disable:this type_body_length
         let dayIndex: Int
         var quoteKey: String { "day\(dayIndex)Quote" }
-        
+
         var text: String {
             let quotes: [Int: String] = [
                 1: "Your journey starts today.",
@@ -376,11 +376,5 @@ struct DailyResourceModel {
             ]
             return quotes[dayIndex] ?? "Consistency is the key to greatness."
         }
-    }
-    
-    // 1.a - Photo naming convention day1Pic...day365
-    struct DailyPhotoAsset {
-        let dayIndex: Int
-        var assetName: String { "day\(dayIndex)Pic" }
     }
 }

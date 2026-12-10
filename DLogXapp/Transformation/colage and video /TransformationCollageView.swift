@@ -10,38 +10,40 @@ import SwiftUI
 
 struct TransformationCollageView: View {
     @Environment(\.dismiss) var dismiss
+    @AppStorage("isDarkModeEnabled") private var isDarkModeEnabled: Bool = true
 
     let imagePaths: [String]
- 
+
     let columns = [
         GridItem(.flexible(), spacing: 8),
         GridItem(.flexible(), spacing: 8),
         GridItem(.flexible(), spacing: 8)
     ]
-    
+
     @State private var selectedImage: SelectedImage?
     @State private var showingTimeLapse = false
-    
+
     var body: some View {
         NavigationStack {
             ZStack {
-                Color.black.ignoresSafeArea()
-                
+                (isDarkModeEnabled ? Color.black : Color(white: 0.97)).ignoresSafeArea()
+
                 ScrollView {
                     VStack(spacing: 24) {
-                        
+
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Your Journey")
                                 .font(.title2)
                                 .fontWeight(.bold)
-                                .foregroundColor(.white)
-                            
+                                .foregroundColor(isDarkModeEnabled ? .white : .black)
+
                             Button {
                                 showingTimeLapse = true
                             } label: {
                                 ZStack {
-                                  
-                                    if let lastPath = imagePaths.last, let uiImg = PhotoManager.shared.loadImage(named: lastPath) {
+
+                                    if let lastPath = imagePaths.last,
+                                       let uiImg = PhotoManager.shared.loadImage(named: lastPath) {
                                         Image(uiImage: uiImg)
                                             .resizable()
                                             .scaledToFill()
@@ -63,13 +65,13 @@ struct TransformationCollageView: View {
                                                     .fill(Color.black.opacity(0.4))
                                             )
                                     }
-                                    
+
                                     VStack(spacing: 8) {
                                         Image(systemName: "play.circle.fill")
                                             .font(.system(size: 54))
                                             .foregroundColor(.white)
                                             .shadow(radius: 4)
-                                        
+
                                         Text("Play Time-Lapse")
                                             .font(.subheadline)
                                             .fontWeight(.medium)
@@ -81,14 +83,14 @@ struct TransformationCollageView: View {
                         }
                         .padding(.horizontal, 16)
                         .padding(.top, 16)
-                  
+
                         VStack(alignment: .leading, spacing: 12) {
                             Text("Daily Captures")
                                 .font(.title2)
                                 .fontWeight(.bold)
-                                .foregroundColor(.white)
+                                .foregroundColor(isDarkModeEnabled ? .white : .black)
                                 .padding(.horizontal, 16)
-                            
+
                             LazyVGrid(columns: columns, spacing: 8) {
                                 ForEach(imagePaths, id: \.self) { imagePath in
                                     GeometryReader { geo in
@@ -115,7 +117,7 @@ struct TransformationCollageView: View {
             }
             .navigationTitle("Transformation")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbarBackground(.black, for: .navigationBar)
+            .toolbarBackground(isDarkModeEnabled ? .black : Color(white: 0.97), for: .navigationBar)
             .toolbarBackground(.visible, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -126,19 +128,15 @@ struct TransformationCollageView: View {
                     .tint(.orange)
                 }
             }
-     
+
             .fullScreenCover(isPresented: $showingTimeLapse) {
-                if #available(iOS 17.0, *) {
-                    TimeLapsePlayerView(imageNames: imagePaths)
-                } else {
-                    // Fallback on earlier versions
-                }
+                TimeLapsePlayerView(imageNames: imagePaths)
             }
-         
+
             .fullScreenCover(item: $selectedImage) { item in
                 FullScreenImageView(imageName: item.name)
             }
         }
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(isDarkModeEnabled ? .dark : .light)
     }
 }
